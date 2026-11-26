@@ -2,7 +2,7 @@ Package: immunarch
 Type: Package
 Title: Multi-Modal Immune Repertoire Analytics for Immunotherapy and
         Vaccine Design in R
-Version: 0.10.3
+Version: 0.11.0
 Authors@R: c(
     person("Vadim I.", "Nazarov", , "support@immunomind.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-3659-2709")),
@@ -24,30 +24,29 @@ URL: https://immunomind.github.io/docs/,
         https://github.com/immunomind/immunarch/,
         https://immunarch.com/
 BugReports: https://github.com/immunomind/immunarch/issues
-Depends: R (>= 4.2.0), ggplot2 (>= 3.1.0), immundata (>= 0.0.5),
+Depends: R (>= 4.2.0), ggplot2 (>= 3.1.0), immundata (> 0.1.0),
         patchwork
-Imports: dplyr, dtplyr (>= 1.0.0), data.table (>= 1.12.6), cli,
-        pheatmap (>= 1.0.12), reshape2 (>= 1.4.2), circlize, airr, Rcpp
-        (>= 1.0), magrittr, methods, scales, rlang, plyr, stringdist,
-        readr, stringr, tibble, tidyselect, tidyr, ape, doParallel,
-        rlist, utils, glue, checkmate, duckplyr (>= 1.1.2), dbplyr,
-        lifecycle, purrr, stats, vctrs, ggthemes, ggsci
-LinkingTo: Rcpp
+Imports: DBI, glue, dplyr (>= 1.2.0), dtplyr (>= 1.0.0), data.table (>=
+        1.12.6), cli, magrittr, methods, scales, rlang, readr, stringr,
+        tibble, tidyselect, tidyr (>= 1.3.0), utils, checkmate,
+        duckplyr (>= 1.2.0), dbplyr, lifecycle, purrr, stats, vctrs,
+        ggthemes, ggsci, ggrepel (>= 0.9.0)
 Suggests: knitr (>= 1.8), roxygen2 (>= 3.0.0), testthat (>= 3.0.0),
-        pkgdown (>= 0.1.0), assertthat, rmarkdown, factoextra (>=
-        1.0.4), fpc, ggpubr (>= 0.2), ggraph, ggseqlogo, igraph,
-        phangorn, ggalluvial (>= 0.10.0), UpSetR (>= 1.4.0), ggrepel
-        (>= 0.8.0), shiny (>= 1.4.0), shinythemes, quarto, MASS (>=
-        7.3), Rtsne (>= 0.15)
+        pkgdown (>= 0.1.0), rmarkdown, pheatmap (>= 1.0.12), circlize,
+        airr, ape, stringdist, factoextra (>= 1.0.4), fpc, ggpubr (>=
+        0.2), ggraph, ggseqlogo, igraph, phangorn, withr, ggalluvial
+        (>= 0.10.0), UpSetR (>= 1.4.0), shiny (>= 1.4.0), shinythemes,
+        quarto, MASS (>= 7.3), Rtsne (>= 0.15)
 VignetteBuilder: knitr, quarto
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 LazyData: true
 LazyDataCompression: xz
 Config/Needs/website: rmarkdown
 Config/testthat/edition: 3
-NeedsCompilation: yes
-Packaged: 2025-10-14 15:08:22 UTC; vdn
+Config/testthat/parallel: false
+Config/roxygen2/version: 8.1.0
+NeedsCompilation: no
+Packaged: 2026-11-26 17:50:34 UTC; vdn
 Author: Vadim I. Nazarov [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-3659-2709>),
   Vasily O. Tsvetkov [aut],
@@ -55,4 +54,4 @@ Author: Vadim I. Nazarov [aut, cre] (ORCID:
   Ivan Balashov [aut]
 Maintainer: Vadim I. Nazarov <support@immunomind.com>
 Repository: CRAN
-Date/Publication: 2025-10-14 23:30:02 UTC
+Date/Publication: 2026-11-26 19:00:08 UTC

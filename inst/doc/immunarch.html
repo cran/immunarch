@@ -357,11 +357,11 @@ datasets that don’t fit in memory;</p></li>
 timepoints, derive repertoire signatures (diversity/clonality, V/J
 usage, similarity), and track antigen-annotated clonotypes;</p></li>
 <li><p><strong>Feature engineering:</strong> build Machine
-Learning-ready feature tables (receptor-, ssample- and cohort-level)
-from core repertoire metrics and annotations, with consistent
-IDs/metadata for downstream statistics or modeling;</p></li>
+Learning-ready feature tables (receptor-, sample- and cohort-level) from
+core repertoire metrics and annotations, with consistent IDs/metadata
+for downstream statistics or modeling;</p></li>
 <li><p><strong>Modular, extendable, adaptable:</strong> add new analyses
-and metrics via a extension API, and use adapters to interoperate with
+and metrics via an extension API, and use adapters to interoperate with
 other AIRR tools and formats.</p></li>
 </ul>
 <div id="why-immunarch" class="section level2">
@@ -415,13 +415,12 @@ updates here: <a href="https://github.com/immunomind/immunarch/issues/432" class
 </blockquote>
 <hr />
 <ul>
-<li>🤔 <a href="#id_-why--immundata-">Why
-<code>immundata</code>?</a></li>
-<li>📦 <a href="#id_-installation">Installation</a></li>
-<li>⚡ <a href="#id_-quick-start">Quick Start</a></li>
-<li><a href="#id_-documentation">📄 Documentation</a></li>
-<li><a href="#id_-bugs-and-issues">🪲 Bugs and Issues</a></li>
-<li>🏷 <a href="#id_-about">About</a>
+<li>🤔 <a href="#why-immunarch">Why <code>immunarch</code>?</a></li>
+<li>📦 <a href="#installation">Installation</a></li>
+<li>⚡ <a href="#quick-start">Quick Start</a></li>
+<li><a href="#documentation">📄 Documentation</a></li>
+<li><a href="#bugs-and-issues">🪲 Bugs and Issues</a></li>
+<li>🏷 <a href="#about">About</a>
 <ul>
 <li><a href="#citation">Citation</a></li>
 <li><a href="#license">License</a></li>
@@ -470,23 +469,28 @@ development version:</p>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;pak&quot;</span>, <span class="at">repos =</span> <span class="fu">sprintf</span>(<span class="st">&quot;https://r-lib.github.io/p/pak/stable/%s/%s/%s&quot;</span>, .Platform<span class="sc">$</span>pkgType, <span class="fu">R.Version</span>()<span class="sc">$</span>os, <span class="fu">R.Version</span>()<span class="sc">$</span>arch))</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co"># Install and load immunarch along with the pre-packaged data</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">&quot;immundata/immunarch&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">&quot;immunomind/immunarch&quot;</span>)</span>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="fu">library</span>(immunarch)</span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>immdata <span class="ot">&lt;-</span> <span class="fu">get_test_idata</span>() <span class="sc">|&gt;</span> <span class="fu">agg_repertoires</span>(<span class="st">&quot;Therapy&quot;</span>)</span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co"># In just 4 lines of code you get the essential AIRR statistics</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="fu">airr_stats_genes</span>(immdata, <span class="at">gene_col =</span> <span class="st">&quot;v_call&quot;</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="fu">airr_public_jaccard</span>(immdata)</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co"># Calculate core AIRR statistics</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="fu">airr_desc_genes</span>(immdata, <span class="at">gene_col =</span> <span class="st">&quot;v_call&quot;</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="fu">repsim_jaccard</span>(immdata)</span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="fu">airr_clonality_prop</span>(immdata)</span>
 <span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="fu">airr_diversity_pielou</span>(immdata)</span>
 <span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co"># Use your own data by reading sample files from the metadata file</span></span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>mdtable <span class="ot">&lt;-</span> <span class="fu">read_metadata</span>(<span class="st">&quot;data/metadata.csv&quot;</span>)</span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>immdata <span class="ot">&lt;-</span> <span class="fu">read_repertoires</span>(<span class="st">&quot;&lt;metadata&gt;&quot;</span>, <span class="at">metadata =</span> mdtable)</span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a></span>
-<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co"># Use your own data by reading sample files directly</span></span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>mdtable <span class="ot">&lt;-</span> <span class="fu">read_metadata</span>(<span class="st">&quot;data/metadata.csv&quot;</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>immdata <span class="ot">&lt;-</span> <span class="fu">read_repertoires</span>(<span class="st">&quot;data/*.tsv.gz&quot;</span>, <span class="at">metadata =</span> mdtable)</span></code></pre></div>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co"># Read bulk AIRR files listed in the manifest&#39;s file column</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>manifest <span class="ot">&lt;-</span> <span class="fu">read_manifest</span>(<span class="st">&quot;data/manifest.csv&quot;</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>immdata <span class="ot">&lt;-</span> <span class="fu">read_repertoires</span>(</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>  <span class="st">&quot;&lt;manifest&gt;&quot;</span>, <span class="at">schema =</span> <span class="fu">c</span>(<span class="st">&quot;cdr3_aa&quot;</span>, <span class="st">&quot;v_call&quot;</span>),</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>  <span class="at">manifest =</span> manifest, <span class="at">count_col =</span> <span class="st">&quot;counts&quot;</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>)</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co"># Or specify the input files directly</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>immdata <span class="ot">&lt;-</span> <span class="fu">read_repertoires</span>(</span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>  <span class="st">&quot;data/*.tsv.gz&quot;</span>, <span class="at">schema =</span> <span class="fu">c</span>(<span class="st">&quot;cdr3_aa&quot;</span>, <span class="st">&quot;v_call&quot;</span>),</span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a>  <span class="at">manifest =</span> manifest, <span class="at">count_col =</span> <span class="st">&quot;counts&quot;</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a>)</span></code></pre></div>
 <p>Oh, and one small thing. Even if you have tens of gigabytes of the
 data, you won’t need to adapt the code to a server. The code will be
 exactly the same — <code>immunarch</code> got your back thanks to <a href="https://github.com/immunomind/immundata/"><code>immundata</code></a>.</p>
@@ -497,15 +501,15 @@ exactly the same — <code>immunarch</code> got your back thanks to <a href="htt
 default help command in R on specific functions or on a function family
 prefix:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># This is the same</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>?airr_stats</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>?airr_desc</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># as this</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>?airr_stats_genes</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>?airr_desc_genes</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co"># Basic statistics - gene usage, length distribution</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>?airr_stats</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>?airr_desc</span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co"># Public receptor indices - overlap, jaccard, morisita</span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>?airr_public</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co"># Repertoire similarity - overlap, Jaccard, Morisita-Horn</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>?repsim</span>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
 <span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co"># Clonality analysis - clonal lines, occupied space, clonal space homeostasis</span></span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>?airr_clonality</span>
@@ -534,9 +538,8 @@ of sensitive data you can send it to <a href="mailto:support@immunomind.com">sup
 of GitHub issues.</li>
 <li>Explain why the current behavior is wrong/not desired and what you
 expect instead.</li>
-<li>If the issue is about visualisations, please attach a picture to the
-issue. In other case we wouldn’t be able to reproduce the bug and fix
-it.</li>
+<li>If the issue is about visualisations, attach a picture to help us
+reproduce the bug.</li>
 </ol>
 <p>We are always open to contributions. There are three ways to
 contribute:</p>
@@ -570,8 +573,8 @@ Bioinformatics Analysis of T-Cell and B-Cell Immune Repertoires. Zenodo.
   doi          = {10.5281/zenodo.3367200},
   url          = {https://doi.org/10.5281/zenodo.3367200}
 }</code></pre>
-<p>For EndNote citation import the <a href="https://gitlab.com/immunomind/immunarch/raw/master/immunarch-citation.xml?inline=false"><code>immunarch-citation.xml</code></a>
-file.</p>
+<p>Get <a href="https://github.com/immunomind/immunarch/blob/master/immunarch-citation.xml"><code>immunarch-citation.xml</code></a>
+from GitHub and import it into EndNote.</p>
 </div>
 <div id="license" class="section level3">
 <h3>License</h3>
